@@ -1,0 +1,201 @@
+/* Portfolio Template 2 - Dark Bold */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap');
+
+body.p2-body {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    background-color: #111;
+    color: #fff;
+}
+
+.p2-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Nav */
+.p2-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 0;
+}
+
+.p2-logo {
+    font-weight: 700;
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+}
+
+.p2-menu a {
+    color: #aaa;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 0.9rem;
+    transition: color 0.3s;
+}
+
+.p2-menu a:hover {
+    color: #fff;
+}
+
+/* Hero */
+.p2-hero {
+    display: flex;
+    align-items: center;
+    min-height: 80vh;
+}
+
+.p2-hero-content {
+    flex: 1;
+    animation: slideUp 1s ease-out;
+}
+
+.p2-hero-img-box {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.p2-hero-img {
+    width: 400px;
+    height: 500px;
+    object-fit: cover;
+    filter: grayscale(100%);
+    transition: filter 0.5s;
+}
+
+.p2-hero-img:hover {
+    filter: grayscale(0%);
+}
+
+.p2-big-text {
+    font-size: 6rem;
+    font-weight: 900;
+    line-height: 1;
+    margin: 0;
+    text-transform: uppercase;
+}
+
+.p2-sub-text {
+    font-size: 3rem;
+    font-weight: 900;
+    color: #444;
+    /* Darker gray contrast */
+    margin: 0;
+    text-transform: uppercase;
+}
+
+.p2-desc {
+    margin-top: 30px;
+    color: #888;
+    max-width: 400px;
+    line-height: 1.6;
+}
+
+.p2-btn {
+    margin-top: 30px;
+    background: white;
+    color: black;
+    border: none;
+    padding: 15px 30px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.p2-btn:hover {
+    transform: scale(1.05);
+}
+
+/* Sections */
+.p2-section {
+    padding: 80px 0;
+}
+
+.p2-section-title {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 40px;
+    border-left: 5px solid white;
+    padding-left: 20px;
+}
+
+/* Projects */
+.p2-project-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.p2-project-card {
+    background: #1a1a1a;
+    padding: 30px;
+    width: calc(33.33% - 20px);
+    transition: transform 0.3s;
+}
+
+.p2-project-card:hover {
+    transform: translateY(-10px);
+    background: #222;
+}
+
+.p2-proj-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.p2-proj-desc {
+    color: #888;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 768px) {
+    .p2-hero {
+        flex-direction: column-reverse;
+        /* Text on top on mobile? Or image top? Let's do image top actually */
+        flex-direction: column;
+        text-align: center;
+        padding-top: 40px;
+    }
+
+    .p2-big-text {
+        font-size: 3.5rem;
+    }
+
+    .p2-sub-text {
+        font-size: 2rem;
+    }
+
+    .p2-project-card {
+        width: 100%;
+    }
+
+    .p2-nav {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .p2-menu {
+        margin-top: 10px;
+    }
+
+    .p2-menu a {
+        margin: 0 10px;
+    }
+}

@@ -1,0 +1,256 @@
+/* Creative Green Resume Template */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+:root {
+    --t2-primary: #004d40;
+    /* Dark Green */
+    --t2-accent: #26a69a;
+    /* Light Green */
+    --t2-text: #2c3e50;
+    --t2-bg: #ffffff;
+}
+
+body {
+    background: #e0e0e0;
+    font-family: 'Poppins', sans-serif;
+    color: var(--t2-text);
+}
+
+.resume-template-2 {
+    width: 210mm;
+    min-height: 297mm;
+    background: white;
+    margin: 20px auto;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Header Shape */
+.t2-header-shape {
+    position: absolute;
+    top: -50px;
+    left: -50px;
+    width: 400px;
+    height: 400px;
+    background-color: var(--t2-primary);
+    border-radius: 50%;
+    z-index: 0;
+}
+
+.t2-header-accent {
+    position: absolute;
+    top: 20px;
+    right: 0;
+    width: 60%;
+    height: 15px;
+    background-color: var(--t2-primary);
+    border-radius: 10px 0 0 10px;
+}
+
+.t2-content {
+    position: relative;
+    z-index: 1;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header Content */
+.t2-header-content {
+    display: flex;
+    align-items: center;
+    margin-bottom: 50px;
+    margin-top: 20px;
+}
+
+.t2-photo-box {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 5px solid white;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    margin-right: 40px;
+    background-color: #eee;
+}
+
+.t2-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.t2-title-box {
+    color: var(--t2-text);
+}
+
+.t2-name {
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--t2-bg);
+    /* On top of green shape? No, layout depends. Let's make text dark, shape is decoration. */
+    /* Actually for the design shown, text is White if inside green, let's play safe: Dark Text to right */
+    color: #ffffff;
+    text-transform: uppercase;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.t2-role {
+    font-size: 24px;
+    color: #e0f2f1;
+    font-weight: 300;
+    margin-top: 5px;
+    border-bottom: 2px solid var(--t2-accent);
+    display: inline-block;
+}
+
+/* Layout Columns */
+.t2-columns {
+    display: flex;
+    gap: 40px;
+}
+
+.t2-col-left {
+    width: 35%;
+}
+
+.t2-col-right {
+    width: 65%;
+}
+
+/* Section Styling */
+.t2-section {
+    margin-bottom: 30px;
+}
+
+.t2-section-title {
+    background-color: var(--t2-primary);
+    color: white;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 16px;
+    font-weight: 600;
+    display: inline-block;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Sidebar Items */
+.t2-contact-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    font-size: 13px;
+}
+
+.t2-icon {
+    width: 25px;
+    height: 25px;
+    background: var(--t2-primary);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 10px;
+    font-size: 12px;
+}
+
+.t2-edu-entry {
+    margin-bottom: 20px;
+    border-left: 2px solid var(--t2-accent);
+    padding-left: 15px;
+}
+
+.t2-edu-degree {
+    font-weight: 700;
+    color: var(--t2-primary);
+}
+
+.t2-edu-uni {
+    font-size: 14px;
+}
+
+.t2-edu-year {
+    font-size: 12px;
+    color: #777;
+}
+
+/* Skills Bars */
+.t2-skill-tag {
+    display: inline-block;
+    background: #e0f2f1;
+    color: var(--t2-primary);
+    padding: 5px 10px;
+    border-radius: 4px;
+    margin: 0 5px 5px 0;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* Right Column */
+.t2-about-text {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+.t2-exp-item {
+    margin-bottom: 25px;
+    position: relative;
+    padding-left: 20px;
+}
+
+.t2-exp-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 5px;
+    width: 8px;
+    height: 8px;
+    background: var(--t2-primary);
+    border-radius: 50%;
+}
+
+.t2-exp-title-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5px;
+}
+
+.t2-exp-role {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--t2-text);
+}
+
+.t2-exp-year {
+    font-weight: 600;
+    color: var(--t2-primary);
+    font-size: 14px;
+}
+
+.t2-exp-company {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 8px;
+    font-style: italic;
+}
+
+.t2-exp-desc li {
+    font-size: 14px;
+    margin-bottom: 5px;
+    line-height: 1.5;
+}
+
+/* Print */
+@media print {
+    .resume-template-2 {
+        box-shadow: none;
+        margin: 0;
+        width: 100%;
+        -webkit-print-color-adjust: exact;
+    }
+}

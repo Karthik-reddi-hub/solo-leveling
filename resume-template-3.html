@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mariana Napolitani Style Resume</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="resume-template-3.css">
+</head>
+
+<body>
+    <div class="header-bar no-print" style="max-width: 210mm; margin: 20px auto; border-radius: 8px;">
+        <div class="header-actions" style="width: 100%; justify-content: space-between;">
+            <button class="secondary-btn" onclick="window.location.href='dashboard.html'">Back</button>
+            <button class="submit-btn" onclick="window.print()">Download PDF</button>
+        </div>
+    </div>
+
+    <div class="resume-template-3">
+        <!-- Sidebar -->
+        <aside class="t3-sidebar">
+            <div class="t3-top-deco"></div>
+
+            <div class="t3-photo-container" id="resumePhotoSection" style="display:block;">
+                <!-- block by default to show shape -->
+                <img id="resumePhoto" src="" alt="Profile" class="t3-photo">
+            </div>
+
+            <div class="t3-sidebar-content">
+                <!-- Contact -->
+                <div class="t3-section-title">My Contact</div>
+                <div id="resumeContactSection">
+                    <div class="t3-contact-item" id="resumeLocationContact" style="display:none;">
+                        <span class="t3-icon">📍</span> <span id="resumeLocation"></span>
+                    </div>
+                    <div class="t3-contact-item" id="resumePhoneContact" style="display:none;">
+                        <span class="t3-icon">📞</span> <span id="resumePhone"></span>
+                    </div>
+                    <div class="t3-contact-item" id="resumeEmailContact" style="display:none;">
+                        <span class="t3-icon">✉</span> <span id="resumeEmail"></span>
+                    </div>
+                </div>
+
+                <!-- Skills -->
+                <div class="t3-section-title" style="margin-top: 40px;">My Skills</div>
+                <ul class="t3-skill-list" id="resumeSkills"></ul> <!-- JS fills LIs -->
+            </div>
+        </aside>
+
+        <!-- Main -->
+        <main class="t3-main">
+            <header class="t3-header">
+                <h1 class="t3-name" id="resumeName">YOUR NAME</h1>
+                <div class="t3-role" id="resumeRole">Professional Designer</div>
+            </header>
+
+            <!-- Education (Right side in this design) -->
+            <div id="resumeEducationSection" style="display:none;">
+                <div class="t3-main-section-title">Education Background</div>
+                <div id="resumeEducation"></div> <!-- JS populates -->
+            </div>
+
+            <!-- Work Experience -->
+            <div id="resumeExperienceSection" style="display:none; margin-top: 40px;">
+                <div class="t3-main-section-title">Work Experience</div>
+                <div id="resumeExperience"></div> <!-- JS populates -->
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="resume-professional.js"></script>
+</body>
+
+</html>

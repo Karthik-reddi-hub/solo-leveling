@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - AI Resume Portfolio Builder</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="portfolio-page">
+        <!-- Navigation Bar -->
+        <div class="portfolio-nav no-print">
+            <div class="nav-content">
+                <h3 class="nav-logo">My Portfolio</h3>
+                <div class="nav-actions">
+                    <button class="secondary-btn" onclick="window.location.href='dashboard.html'">Back to Dashboard</button>
+                    <button class="logout-btn" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Portfolio Content -->
+        <div class="portfolio-container-two-col">
+            <!-- Left Column -->
+            <aside class="portfolio-left-column">
+                <!-- Profile Photo -->
+                <section class="portfolio-photo-section" id="photoSection" style="display: none;">
+                    <img id="portfolioPhoto" src="" alt="Profile Photo" class="portfolio-photo">
+                </section>
+                
+                <!-- Education Section -->
+                <section class="portfolio-section-left" id="educationSection" style="display: none;">
+                    <h2 class="portfolio-section-title-left">Education</h2>
+                    <div id="portfolioEducation"></div>
+                </section>
+                
+                <!-- Skills Section -->
+                <section class="portfolio-section-left" id="skillsSection" style="display: none;">
+                    <h2 class="portfolio-section-title-left">Skills</h2>
+                    <div id="portfolioSkills"></div>
+                </section>
+                
+                <!-- References Section -->
+                <section class="portfolio-section-left" id="referencesSection" style="display: none;">
+                    <h2 class="portfolio-section-title-left">References</h2>
+                    <div id="portfolioReferences"></div>
+                </section>
+            </aside>
+            
+            <!-- Right Column -->
+            <main class="portfolio-right-column">
+                <!-- Header Section -->
+                <section class="portfolio-header">
+                    <h1 class="portfolio-name" id="portfolioName">Your Name</h1>
+                    <p class="portfolio-role" id="portfolioRole">Your Role</p>
+                </section>
+                
+                <!-- Contact Information -->
+                <section class="portfolio-contact" id="contactSection" style="display: none;">
+                    <div class="contact-item" id="emailContact" style="display: none;">
+                        <span class="contact-icon">✉</span>
+                        <span id="portfolioEmail"></span>
+                    </div>
+                    <div class="contact-item" id="phoneContact" style="display: none;">
+                        <span class="contact-icon">📞</span>
+                        <span id="portfolioPhone"></span>
+                    </div>
+                    <div class="contact-item" id="locationContact" style="display: none;">
+                        <span class="contact-icon">📍</span>
+                        <span id="portfolioLocation"></span>
+                    </div>
+                </section>
+                
+                <!-- About Me Section -->
+                <section class="portfolio-section" id="aboutSection" style="display: none;">
+                    <h2 class="portfolio-section-title">About Me</h2>
+                    <div class="portfolio-section-content" id="portfolioAbout"></div>
+                </section>
+                
+                <!-- Work Experience Section -->
+                <section class="portfolio-section" id="experienceSection" style="display: none;">
+                    <h2 class="portfolio-section-title">Work Experience</h2>
+                    <div id="portfolioExperience"></div>
+                </section>
+                
+                <!-- Projects Section -->
+                <section class="portfolio-section" id="projectsSection" style="display: none;">
+                    <h2 class="portfolio-section-title">Projects</h2>
+                    <div id="portfolioProjects"></div>
+                </section>
+            </main>
+        </div>
+        
+        <!-- Footer -->
+        <footer class="portfolio-footer">
+            <p>Generated with AI Resume Portfolio Builder</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

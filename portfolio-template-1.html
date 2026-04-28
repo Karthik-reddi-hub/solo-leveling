@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minimal Portfolio</title>
+    <link rel="stylesheet" href="portfolio-template-1.css">
+    <style>
+        /* Essential reset for standalone look */
+        * {
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+
+<body class="p1-body">
+
+    <div class="p1-container">
+        <!-- Left Hero -->
+        <div class="p1-left">
+            <!-- Dynamic Image -->
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80"
+                alt="Profile" class="p1-hero-img" id="heroImage">
+        </div>
+
+        <!-- Right Content -->
+        <div class="p1-right">
+            <div class="p1-content-wrapper">
+                <h1 class="p1-name" id="pName">Jane Doe</h1>
+                <p class="p1-role" id="pRole">Photographer & Web Designer</p>
+
+                <button class="p1-btn"
+                    onclick="document.getElementById('pContact').scrollIntoView({behavior: 'smooth'})">Get in
+                    Touch</button>
+
+                <div class="p1-section">
+                    <h2 class="p1-section-title">About Me</h2>
+                    <p id="pAbout" style="line-height: 1.6; color: #555;">
+                        I am a creative professional passionate about building beautiful digital experiences.
+                    </p>
+                </div>
+
+                <div class="p1-section">
+                    <h2 class="p1-section-title">My Portfolio</h2>
+                    <div class="p1-grid" id="pProjects">
+                        <!-- JS fills this -->
+                        <div class="p1-grid-item">Project 1</div>
+                        <div class="p1-grid-item">Project 2</div>
+                    </div>
+                </div>
+
+                <div class="p1-section" id="pContact">
+                    <h2 class="p1-section-title">Contact</h2>
+                    <p id="pEmail">hello@example.com</p>
+                    <p id="pPhone">+1 234 567 890</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Data Loading Script -->
+    <script>
+        // Simple data loader reusing localStorage logic
+        // This script will be included in the download so it works if opened locally 
+        // PROVIDED the user has the data in localStorage. 
+        // If we want it strictly static, we'd need to bake the text in before download.
+        // For 'Studio' mode, this is fine.
+
+        function loadData() {
+            const loggedInUser = localStorage.getItem('loggedInUser');
+            if (!loggedInUser) return; // Or show dummy data
+
+            const profiles = JSON.parse(localStorage.getItem('profiles')) || {};
+            const profile = profiles[loggedInUser];
+            if (!profile) return;
+
+            document.getElementById('pName').textContent = profile.fullName || 'Your Name';
+            document.getElementById('pRole').textContent = profile.targetRole || 'Creative Professional';
+
+            if (profile.about) document.getElementById('pAbout').textContent = profile.about;
+            if (profile.email) document.getElementById('pEmail').textContent = profile.email;
+            if (profile.phone) document.getElementById('pPhone').textContent = profile.phone;
+
+            if (profile.photo) document.getElementById('heroImage').src = profile.photo;
+
+            // Projects
+            if (profile.projects && profile.projects.length > 0) {
+                const container = document.getElementById('pProjects');
+                container.innerHTML = '';
+                profile.projects.forEach(proj => {
+                    const item = document.createElement('div');
+                    item.className = 'p1-grid-item';
+                    item.innerHTML = `
+                       <div style="text-align:center; padding: 10px;">
+                           <strong>${proj.name}</strong><br>
+                           <span style="font-size:0.8rem">${proj.technologies}</span>
+                       </div>
+                   `;
+                    container.appendChild(item);
+                });
+            }
+        }
+
+        window.onload = loadData;
+    </script>
+</body>
+
+</html>

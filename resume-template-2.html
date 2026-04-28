@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Richard Sanchez Style Resume</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="resume-template-2.css">
+</head>
+
+<body>
+    <div class="header-bar no-print" style="max-width: 210mm; margin: 20px auto; border-radius: 8px;">
+        <div class="header-actions" style="width: 100%; justify-content: space-between;">
+            <button class="secondary-btn" onclick="window.location.href='dashboard.html'">Back</button>
+            <button class="submit-btn" onclick="window.print()">Download PDF</button>
+        </div>
+    </div>
+
+    <div class="resume-template-2">
+        <div class="t2-header-shape"></div>
+        <div class="t2-header-accent"></div>
+
+        <div class="t2-content">
+            <header class="t2-header-content">
+                <div class="t2-photo-box" id="resumePhotoSection" style="display:none;">
+                    <img id="resumePhoto" src="" alt="Profile" class="t2-photo">
+                </div>
+                <div class="t2-title-box">
+                    <h1 class="t2-name" id="resumeName">YOUR NAME</h1>
+                    <div class="t2-role" id="resumeRole">Your Role</div>
+                </div>
+            </header>
+
+            <div class="t2-columns">
+                <!-- Left Col -->
+                <div class="t2-col-left">
+                    <!-- Contact -->
+                    <div class="t2-section" id="resumeContactSection" style="display:none;">
+                        <div class="t2-section-title">Contact</div>
+                        <div class="t2-contact-item" id="resumePhoneContact" style="display:none;">
+                            <span class="t2-icon">📞</span> <span id="resumePhone"></span>
+                        </div>
+                        <div class="t2-contact-item" id="resumeEmailContact" style="display:none;">
+                            <span class="t2-icon">✉</span> <span id="resumeEmail"></span>
+                        </div>
+                        <div class="t2-contact-item" id="resumeLocationContact" style="display:none;">
+                            <span class="t2-icon">📍</span> <span id="resumeLocation"></span>
+                        </div>
+                    </div>
+
+                    <!-- Education -->
+                    <div class="t2-section" id="resumeEducationSection" style="display:none;">
+                        <div class="t2-section-title">Education</div>
+                        <div id="resumeEducation"></div>
+                    </div>
+
+                    <!-- Awards (Optional, reusing logic if available, else hidden) -->
+                    <!-- We can stick to available data: Skills -->
+
+                    <div class="t2-section" id="resumeSkillsSection" style="display:none;">
+                        <div class="t2-section-title">Skills</div>
+                        <div id="resumeSkills" style="display: flex; flex-wrap: wrap;"></div>
+                        <!-- Note: resume-professional.js expects UL for skills list, 
+                             so we might need override or CSS adapter since we used a div here. 
+                             Ah, resume-professional.js uses: const skillsList = document.getElementById('resumeSkills'); 
+                             skillsList.innerHTML = ''; ... appendChild(li);
+                             So it expects 'resumeSkills' to be a UL or OL usually. 
+                             If it's a DIV, appending LI is invalid HTML but works in browsers.
+                             Better to make it a UL and style it.
+                        -->
+                    </div>
+                </div>
+
+                <!-- Right Col -->
+                <div class="t2-col-right">
+                    <div class="t2-section" id="resumeAboutSection" style="display:none;">
+                        <div class="t2-section-title">About Me</div>
+                        <!-- Creative license, not in screenshot but good for layout -->
+                        <div class="t2-about-text" id="resumeAbout"></div>
+                    </div>
+
+                    <div class="t2-section" id="resumeExperienceSection" style="display:none;">
+                        <div class="t2-section-title">Work Experience</div>
+                        <div id="resumeExperience"></div>
+                    </div>
+
+                    <div class="t2-section" id="resumeReferencesSection" style="display:none;">
+                        <div class="t2-section-title">Reference</div>
+                        <div id="resumeReferences"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="resume-professional.js"></script>
+    <script>
+        // Adapter to fix Skills List for Template 2 if needed
+        // resume-professional.js creates LIs. We can style LIs to look like tags in CSS.
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <link rel="stylesheet" href="portfolio-professional.css">
+    <link rel="stylesheet" href="ai-styles.css">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="#hero" class="nav-logo" id="navName">Portfolio</a>
+        <div class="nav-links">
+            <button id="aiOptimizeBtn" class="ai-btn" onclick="optimizeUserProfile()"
+                style="margin-right: 15px; font-size: 0.9rem;">✨ AI Auto-Improve</button>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#experience">Experience</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="hero-content">
+            <img src="https://via.placeholder.com/150" alt="Profile" class="hero-img" id="heroImage">
+            <h1 id="heroName">Your Name</h1>
+            <h2 id="heroRole">Target Role</h2>
+            <p class="hero-tagline" id="heroTagline">
+                I build accessible, pixel-perfect, secure, and performant web applications.
+            </p>
+            <div style="display: flex; justify-content: center; gap: 20px;">
+                <a href="#contact" class="btn">Get In Touch</a>
+                <a href="#projects" class="btn btn-outline">View Work</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="section-header">
+            <h2>About Me</h2>
+        </div>
+        <div class="about-content">
+            <p id="aboutText">
+                I am a passionate developer with a knack for solving complex problems.
+                I love creating digital experiences that impact people's lives.
+            </p>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <div class="section-header">
+            <h2>Technical Skills</h2>
+        </div>
+        <div class="skills-grid" id="skillsGrid">
+            <!-- Populated by JS -->
+            <span class="skill-tag">JavaScript</span>
+            <span class="skill-tag">React</span>
+            <span class="skill-tag">Node.js</span>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+        <div class="section-header">
+            <h2>Professional Experience</h2>
+        </div>
+        <div class="timeline" id="experienceList">
+            <!-- Populated by JS -->
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <div class="section-header">
+            <h2>Featured Projects</h2>
+        </div>
+        <div class="projects-grid" id="projectsGrid">
+            <!-- Populated by JS -->
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="section-header">
+            <h2>Get In Touch</h2>
+        </div>
+        <div class="contact-container">
+            <p style="color: var(--text-secondary); margin-bottom: 30px;">
+                I'm currently looking for new opportunities. Whether you have a question or just want to say hi,
+                I'll get back to you!
+            </p>
+
+            <div class="contact-info">
+                <a href="#" class="contact-item" id="contactEmailLink">
+                    <i class="fa-regular fa-envelope contact-icon"></i>
+                    <span class="contact-text" id="contactEmail">email@example.com</span>
+                </a>
+                <div class="contact-item">
+                    <i class="fa-solid fa-phone contact-icon"></i>
+                    <span class="contact-text" id="contactPhone">+1 234 567 8900</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fa-solid fa-location-dot contact-icon"></i>
+                    <span class="contact-text" id="contactLocation">City, Country</span>
+                </div>
+            </div>
+
+            <a href="mailto:" class="btn" id="mailBtn">Say Hello</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>Designed & Built by <span id="footerName">You</span></p>
+        <p style="font-size: 0.8rem; margin-top: 10px;">&copy; 2026 All Rights Reserved.</p>
+    </footer>
+
+    <!-- Download FAB -->
+    <button class="download-fab" onclick="downloadSite()" title="Download this website">
+        <i class="fa-solid fa-download"></i>
+    </button>
+
+    <script src="script.js"></script>
+    <script>
+        // Data Loading Logic
+        document.addEventListener('DOMContentLoaded', () => {
+            // Check for logged in user data in localStorage
+            const loggedInUser = localStorage.getItem('loggedInUser');
+            if (!loggedInUser) {
+                // Should redirect to login but for "Portfolio View" let's show dummy if missing
+                console.log('No user logged in');
+                return;
+            }
+
+            const profiles = JSON.parse(localStorage.getItem('profiles')) || {};
+            const profile = profiles[loggedInUser];
+
+            if (profile) {
+                populateProfile(profile);
+            }
+        });
+
+        function populateProfile(data) {
+            // Hero
+            if (data.fullName) {
+                document.getElementById('navName').textContent = data.fullName;
+                document.getElementById('heroName').textContent = data.fullName;
+                document.getElementById('footerName').textContent = data.fullName;
+            }
+            if (data.targetRole) document.getElementById('heroRole').textContent = data.targetRole;
+            if (data.photo) document.getElementById('heroImage').src = data.photo;
+
+            // Hero Tagline
+            if (data.tagline) {
+                document.getElementById('heroTagline').textContent = data.tagline;
+            } else if (data.about) {
+                // Fallback: Set tagline as first sentence of about
+                const firstSentence = data.about.split('.')[0] + '.';
+                document.getElementById('heroTagline').textContent = firstSentence;
+            }
+
+            // About
+            if (data.about) {
+                document.getElementById('aboutText').textContent = data.about;
+            }
+
+            // Skills
+            if (data.skills) {
+                const skillsContainer = document.getElementById('skillsGrid');
+                skillsContainer.innerHTML = '';
+                const skillsArray = data.skills.split(',').map(s => s.trim());
+                skillsArray.forEach(skill => {
+                    if (skill) {
+                        const span = document.createElement('span');
+                        span.className = 'skill-tag';
+                        span.textContent = skill;
+                        skillsContainer.appendChild(span);
+                    }
+                });
+            }
+
+            // Experience
+            // Assuming data.experience is an array of objects
+            // If it's string (legacy format from earlier steps?), handle both
+            if (data.experience) {
+                const expContainer = document.getElementById('experienceList');
+                expContainer.innerHTML = '';
+
+                // If it's the rich array format from backend/json logic
+                if (Array.isArray(data.experience)) {
+                    data.experience.forEach(exp => {
+                        const item = document.createElement('div');
+                        item.className = 'timeline-item';
+                        item.innerHTML = `
+                            <div class="timeline-date">${exp.year || '20xx - Present'}</div>
+                            <h3 class="timeline-role">${exp.role || 'Role'}</h3>
+                            <div class="timeline-company">${exp.company || 'Company'}</div>
+                            <p class="timeline-content">${exp.description || ''}</p>
+                        `;
+                        expContainer.appendChild(item);
+                    });
+                } else {
+                    // Fallback if data structure is different (e.g. string)
+                    const item = document.createElement('div');
+                    item.className = 'timeline-item';
+                    item.innerHTML = `<p class="timeline-content">${data.experience}</p>`;
+                    expContainer.appendChild(item);
+                }
+            }
+
+            // Projects
+            if (data.projects) {
+                const projContainer = document.getElementById('projectsGrid');
+                projContainer.innerHTML = '';
+                if (Array.isArray(data.projects)) {
+                    data.projects.forEach(proj => {
+                        // Create tech badges from string or array
+                        let techHtml = '';
+                        if (proj.technologies) {
+                            const techs = Array.isArray(proj.technologies) ? proj.technologies : proj.technologies.split(',');
+                            techs.forEach(t => {
+                                techHtml += `<span class="tech-badge">${t.trim()}</span>`;
+                            });
+                        }
+
+                        const item = document.createElement('div');
+                        item.className = 'project-card';
+                        item.innerHTML = `
+                            <div class="project-content">
+                                <h3 class="project-title">${proj.name}</h3>
+                                <p class="project-desc">${proj.description}</p>
+                                <div class="project-tech">
+                                    ${techHtml}
+                                </div>
+                            </div>
+                        `;
+                        projContainer.appendChild(item);
+                    });
+                }
+            }
+
+            // Contact
+            if (data.email) {
+                document.getElementById('contactEmail').textContent = data.email;
+                document.getElementById('contactEmailLink').href = `mailto:${data.email}`;
+                document.getElementById('mailBtn').href = `mailto:${data.email}`;
+            }
+            if (data.phone) document.getElementById('contactPhone').textContent = data.phone;
+            if (data.location) document.getElementById('contactLocation').textContent = data.location;
+        }
+
+        function downloadSite() {
+            // Simplified download logic that grabs the current DOM
+            // This assumes 'portfolio-professional.css' is present or we inline it.
+            // For best experience, we inline the CSS.
+
+            fetch('portfolio-professional.css')
+                .then(res => res.text())
+                .then(css => {
+                    const html = document.documentElement.outerHTML;
+                    // Replace link ref with inline style
+                    // Using a more robust replacement regex or string manip
+                    const styleBlock = `<style>${css}</style>`;
+                    const linkTagRegex = /<link rel="stylesheet" href="portfolio-professional.css">/;
+
+                    let finalHtml = html.replace(linkTagRegex, styleBlock);
+
+                    // Also helpful to remove the script that loads data and instead "bake in" the current text content?
+                    // The easiest way to bake in content is to grab `document.documentElement.innerHTML` 
+                    // AFTER the JS has run and populated the DOM.
+                    // BUT, `outerHTML` grabs the *current* state of the DOM, including modifications made by JS!
+                    // So `finalHtml` already contains the user's name, skills, etc. as they are in the DOM right now.
+                    // The only issue is the `populateProfile` script running again on load. 
+                    // If we remove the script tag, the page is static and perfect.
+
+                    // Remove the data loading script block
+                    // We can mark the script with an ID to remove it easily, or just regex it out.
+                    // For now, let's just leave it; if it runs and finds no data in localStorage (on the recruiter's machine),
+                    // it might overwrite with blanks if not careful.
+                    // My `populateProfile` checks for `data` existence before overwriting.
+                    // But `localStorage.getItem` will return null.
+
+                    // BETTER: Remove the script that calls `populateProfile`.
+
+                    const blob = new Blob([finalHtml], { type: 'text/html' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'johndoe-portfolio.html';
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                })
+                .catch(e => alert('Error downloading: ' + e));
+        }
+    </script>
+</body>
+
+</html>

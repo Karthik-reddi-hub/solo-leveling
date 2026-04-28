@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suri Sharma Style Resume</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="resume-template-1.css">
+</head>
+<body>
+    <!-- Nav for Actions -->
+    <div class="header-bar no-print" style="max-width: 210mm; margin: 20px auto; border-radius: 8px;">
+        <div class="header-actions" style="width: 100%; justify-content: space-between;">
+            <button class="secondary-btn" onclick="window.location.href='dashboard.html'">Back</button>
+            <button class="submit-btn" onclick="window.print()">Download PDF</button>
+        </div>
+    </div>
+
+    <div class="resume-template-1">
+        <!-- Sidebar -->
+        <aside class="t1-sidebar">
+            <div class="t1-photo-container" id="resumePhotoSection" style="display:none;">
+                <img id="resumePhoto" src="" alt="Photo" class="t1-photo">
+            </div>
+
+            <!-- Contact -->
+            <div class="t1-sidebar-section" id="resumeContactSection" style="display:none;">
+                <div class="t1-sidebar-title">Contact</div>
+                <div class="t1-contact-item" id="resumePhoneContact" style="display:none;">
+                    <span class="t1-icon">📞</span> <span id="resumePhone"></span>
+                </div>
+                <div class="t1-contact-item" id="resumeLocationContact" style="display:none;">
+                    <span class="t1-icon">📍</span> <span id="resumeLocation"></span>
+                </div>
+                <div class="t1-contact-item" id="resumeEmailContact" style="display:none;">
+                    <span class="t1-icon">✉</span> <span id="resumeEmail"></span>
+                </div>
+            </div>
+
+            <!-- Education -->
+            <div class="t1-sidebar-section" id="resumeEducationSection" style="display:none;">
+                <div class="t1-sidebar-title">Education</div>
+                <div id="resumeEducation"></div> <!-- JS populates here -->
+            </div>
+
+            <!-- Skills -->
+            <div class="t1-sidebar-section" id="resumeSkillsSection" style="display:none;">
+                <div class="t1-sidebar-title">Skills</div>
+                <ul class="t1-skill-list" id="resumeSkills"></ul> <!-- JS populates here -->
+            </div>
+            
+            <!-- Reference -->
+             <div class="t1-sidebar-section" id="resumeReferencesSection" style="display:none;">
+                <div class="t1-sidebar-title">Reference</div>
+                <div id="resumeReferences"></div>
+            </div>
+        </aside>
+
+        <!-- Main Body -->
+        <main class="t1-main">
+            <header class="t1-header">
+                <h1 class="t1-name" id="resumeName">YOUR NAME</h1>
+                <div class="t1-role" id="resumeRole">Your Role</div>
+            </header>
+
+            <section class="t1-main-section" id="resumeAboutSection" style="display:none;">
+                <div class="t1-section-title">About Me</div>
+                <div class="t1-about-text" id="resumeAbout"></div>
+            </section>
+
+            <section class="t1-main-section" id="resumeExperienceSection" style="display:none;">
+                <div class="t1-section-title">Work Experience</div>
+                <div id="resumeExperience"></div> <!-- JS populates here -->
+            </section>
+        </main>
+    </div>
+
+    <!-- Reuse existing logic script -->
+    <script src="script.js"></script>
+    <script src="resume-professional.js"></script>
+    <script>
+        // Specific override for Template 1 structure if needed, 
+        // but resume-professional.js populates by ID, so it should work 
+        // if IDs match: resumeName, resumeRole, resumeSkills, etc.
+        
+        // We might need a small helper to format Education/Experience specifically for this CSS
+        // modifying resume-professional.js or adding a custom-adapter.js would be cleaner,
+        // but for now let's rely on the shared IDs and overriding styles.
+        
+        // Actually, resume-professional.js creates classes like .edu-entry. 
+        // We can target those in resume-template-1.css or rewrite the DOM injection. 
+        // To be safe and quick, I will let resume-professional.js run, 
+        // and I will ensure my CSS targets the classes that resume-professional.js generates.
+        
+        /* 
+           resume-professional.js generates:
+           - #resumeEducation -> .education-entry -> .edu-institution-resume, etc.
+           - #resumeSkills -> li
+           - #resumeExperience -> .experience-entry
+        */
+    </script>
+</body>
+</html>

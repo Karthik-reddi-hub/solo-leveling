@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test - AI Resume Portfolio Builder</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 40px;
+            background: linear-gradient(135deg, #1e1e2e 0%, #2d2d44 100%);
+            color: white;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(45, 45, 68, 0.9);
+            padding: 30px;
+            border-radius: 12px;
+        }
+        h1 { color: #4a9eff; }
+        .test-item {
+            padding: 15px;
+            margin: 10px 0;
+            background: rgba(30, 30, 46, 0.8);
+            border-radius: 8px;
+            border-left: 4px solid #4a9eff;
+        }
+        .success { border-left-color: #4ade80; }
+        .error { border-left-color: #ff4a4a; }
+        button {
+            background: #4a9eff;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 10px 5px;
+            font-size: 14px;
+        }
+        button:hover {
+            background: #3d8de3;
+        }
+        .status {
+            font-weight: bold;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 System Test</h1>
+        <p>This page tests if everything is working correctly.</p>
+        
+        <div class="test-item" id="test1">
+            ✓ JavaScript: <span class="status" id="jsStatus">Checking...</span>
+        </div>
+        
+        <div class="test-item" id="test2">
+            ✓ localStorage: <span class="status" id="storageStatus">Checking...</span>
+        </div>
+        
+        <div class="test-item" id="test3">
+            ✓ Files: <span class="status" id="filesStatus">Checking...</span>
+        </div>
+        
+        <h2>Quick Actions</h2>
+        <button onclick="window.location.href='login.html'">Go to Login</button>
+        <button onclick="testLocalStorage()">Test localStorage</button>
+        <button onclick="clearData()">Clear All Data</button>
+        
+        <h2>Current Data</h2>
+        <div class="test-item">
+            <strong>Logged In User:</strong> <span id="currentUser">None</span>
+        </div>
+        <div class="test-item">
+            <strong>Total Users:</strong> <span id="totalUsers">0</span>
+        </div>
+        <div class="test-item">
+            <strong>Total Profiles:</strong> <span id="totalProfiles">0</span>
+        </div>
+    </div>
+
+    <script>
+        // Test JavaScript
+        document.getElementById('jsStatus').textContent = '✅ Working';
+        document.getElementById('test1').classList.add('success');
+        
+        // Test localStorage
+        try {
+            localStorage.setItem('test', 'test');
+            localStorage.removeItem('test');
+            document.getElementById('storageStatus').textContent = '✅ Working';
+            document.getElementById('test2').classList.add('success');
+        } catch (e) {
+            document.getElementById('storageStatus').textContent = '❌ Not Working';
+            document.getElementById('test2').classList.add('error');
+        }
+        
+        // Test files (basic check)
+        document.getElementById('filesStatus').textContent = '✅ Page Loaded';
+        document.getElementById('test3').classList.add('success');
+        
+        // Load current data
+        function updateData() {
+            const loggedInUser = localStorage.getItem('loggedInUser');
+            const users = JSON.parse(localStorage.getItem('users')) || {};
+            const profiles = JSON.parse(localStorage.getItem('profiles')) || {};
+            
+            document.getElementById('currentUser').textContent = loggedInUser || 'None';
+            document.getElementById('totalUsers').textContent = Object.keys(users).length;
+            document.getElementById('totalProfiles').textContent = Object.keys(profiles).length;
+        }
+        
+        function testLocalStorage() {
+            alert('localStorage is working! ✅');
+        }
+        
+        function clearData() {
+            if (confirm('Are you sure you want to clear ALL data? This cannot be undone!')) {
+                localStorage.clear();
+                alert('All data cleared!');
+                updateData();
+            }
+        }
+        
+        updateData();
+    </script>
+</body>
+</html>

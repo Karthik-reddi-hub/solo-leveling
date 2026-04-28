@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creative Portfolio</title>
+    <link rel="stylesheet" href="portfolio-template-3.css">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+
+<body class="p3-body">
+
+    <div class="p3-container">
+        <header class="p3-header">
+            <div class="p3-photo-frame">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80"
+                    alt="Me" class="p3-photo" id="p3Image">
+            </div>
+            <h1 class="p3-title">Hey There, I'm <span id="p3Name">Binjan</span></h1>
+            <div class="p3-subtitle" id="p3Role">I design beautifully simple things</div>
+        </header>
+
+        <div class="p3-stats">
+            <div class="p3-stat-item">
+                <div class="p3-stat-num" id="p3ExpCount">5+</div>
+                <div class="p3-stat-label">Years Experience</div>
+            </div>
+            <div class="p3-stat-item">
+                <div class="p3-stat-num" id="p3ProjCount">20+</div>
+                <div class="p3-stat-label">Projects Completed</div>
+            </div>
+        </div>
+
+        <div class="p3-split">
+            <div class="p3-main-col">
+                <h2 class="p3-h2">What do I help?</h2>
+                <p id="p3About" style="font-size: 1.1rem; line-height: 1.7;">
+                    I will help you with finding a solution and solve your problems.
+                </p>
+
+                <h2 class="p3-h2" style="margin-top: 40px;">My Latest Works</h2>
+                <div id="p3Projects">
+                    <!-- JS fills -->
+                </div>
+            </div>
+
+            <aside class="p3-side-col">
+                <h3 style="margin-top:0;">My Skills</h3>
+                <div id="p3Skills">
+                    <!-- JS fills -->
+                </div>
+
+                <h3 style="margin-top: 30px;">Information</h3>
+                <p><strong>Email:</strong> <span id="p3Email">-</span></p>
+                <p><strong>Phone:</strong> <span id="p3Phone">-</span></p>
+                <p><strong>Location:</strong> <span id="p3Location">-</span></p>
+
+                <button class="p3-btn"
+                    style="margin-top: 20px; background: #ff9f43; color: white; border: none; padding: 10px 20px; border-radius: 30px; cursor: pointer; font-weight: bold;">Say
+                    Hi 👋</button>
+            </aside>
+        </div>
+    </div>
+
+    <script>
+        function loadData() {
+            const loggedInUser = localStorage.getItem('loggedInUser');
+            if (!loggedInUser) return;
+
+            const profiles = JSON.parse(localStorage.getItem('profiles')) || {};
+            const profile = profiles[loggedInUser];
+            if (!profile) return;
+
+            const nameParts = (profile.fullName || 'User Name').split(' ');
+            document.getElementById('p3Name').textContent = nameParts[0]; // First name for casual look
+            document.getElementById('p3Role').textContent = profile.targetRole || 'Designer';
+
+            if (profile.photo) document.getElementById('p3Image').src = profile.photo;
+            if (profile.about) document.getElementById('p3About').textContent = profile.about;
+            if (profile.email) document.getElementById('p3Email').textContent = profile.email;
+            if (profile.phone) document.getElementById('p3Phone').textContent = profile.phone;
+            if (profile.location) document.getElementById('p3Location').textContent = profile.location;
+
+            // Stats approximation
+            if (profile.experience) {
+                document.getElementById('p3ExpCount').textContent = profile.experience.length + "+";
+            }
+            if (profile.projects) {
+                document.getElementById('p3ProjCount').textContent = profile.projects.length + "+";
+
+                // Fill Projects
+                const container = document.getElementById('p3Projects');
+                container.innerHTML = '';
+                profile.projects.forEach(proj => {
+                    const item = document.createElement('div');
+                    item.className = 'p3-project-card';
+                    item.innerHTML = `
+                       <div style="font-weight:700; font-size:1.2rem;">${proj.name}</div>
+                       <p style="font-size:0.9rem; color:#666;">${proj.description}</p>
+                   `;
+                    container.appendChild(item);
+                });
+            }
+
+            // Fill Skills
+            if (profile.skills) {
+                const skillsContainer = document.getElementById('p3Skills');
+                skillsContainer.innerHTML = '';
+                const skills = profile.skills.split(',').map(s => s.trim());
+                skills.forEach(skill => {
+                    if (skill) {
+                        const span = document.createElement('span');
+                        span.className = 'p3-skill-tag';
+                        span.textContent = skill;
+                        skillsContainer.appendChild(span);
+                    }
+                });
+            }
+        }
+        window.onload = loadData;
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,52 @@
+====================================
+AI RESUME PORTFOLIO BUILDER
+QUICK START GUIDE
+====================================
+
+HOW TO RUN:
+1. Open "login.html" in your web browser
+2. Or open "index.html" (it will redirect to login.html)
+
+FIRST TIME USE:
+1. Click "Register" button
+2. Enter username (min 3 characters)
+3. Enter password (min 4 characters)
+4. Fill your profile information
+5. Save and go to dashboard
+
+WHAT YOU CAN DO:
+✓ Register and Login
+✓ Create/Edit Profile
+✓ Generate Resume
+✓ Generate Portfolio
+✓ Print/Download Resume as PDF
+
+IMPORTANT:
+- All data is saved in your browser (localStorage)
+- Refreshing the page won't lose your data
+- To reset, clear browser localStorage
+
+FLOW:
+Login → Profile → Dashboard → Resume/Portfolio
+
+PAGES:
+- login.html       → Login/Register
+- profile.html     → Enter your details
+- dashboard.html   → View profile & generate documents
+- resume.html      → Professional resume with print option
+- portfolio.html   → Beautiful portfolio website
+
+TIPS:
+• Skills: Enter comma-separated (e.g., "JavaScript, Python, React")
+• Projects: One per line or comma-separated
+• Use "Print" button on resume to save as PDF
+• Data persists across browser sessions
+
+TROUBLESHOOTING:
+- Can't login? Make sure you registered first
+- Lost data? Check if localStorage is enabled
+- Page blank? Make sure JavaScript is enabled
+
+====================================
+Enjoy building your resume! 🚀
+====================================

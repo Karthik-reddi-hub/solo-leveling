@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - AI Resume Portfolio Builder</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="ai-styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="header-bar">
+            <h1>Complete Your Profile</h1>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+
+        <!-- Profile Photo Section -->
+        <div class="card profile-photo-section">
+            <h2>Profile Photo</h2>
+            <div class="photo-upload-container">
+                <div class="avatar-preview">
+                    <img id="photoPreview"
+                        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%234a9eff'/%3E%3Ctext x='50' y='60' text-anchor='middle' fill='white' font-size='40' font-family='Arial'%3E?%3C/text%3E%3C/svg%3E"
+                        alt="Profile Photo">
+                </div>
+                <div class="upload-controls">
+                    <input type="file" id="photoInput" accept="image/*" style="display: none;">
+                    <button type="button" class="upload-btn"
+                        onclick="document.getElementById('photoInput').click()">Upload Photo</button>
+                    <button type="button" class="remove-btn" id="removePhotoBtn" style="display: none;"
+                        onclick="removePhoto()">Remove Photo</button>
+                </div>
+            </div>
+        </div>
+
+        <form id="profileForm">
+            <!-- Basic Information Section -->
+            <div class="card form-section">
+                <h2>Basic Information</h2>
+
+                <div class="form-group">
+                    <label for="fullName">Full Name *</label>
+                    <input type="text" id="fullName" name="fullName" required placeholder="Enter your full name">
+                </div>
+
+                <div class="form-group">
+                    <label for="targetRole">Target Role *</label>
+                    <select id="targetRole" name="targetRole" required>
+                        <option value="">Select your target role</option>
+                        <option value="Frontend Developer">Frontend Developer</option>
+                        <option value="Backend Developer">Backend Developer</option>
+                        <option value="Data Analyst">Data Analyst</option>
+                        <option value="Full Stack Developer">Full Stack Developer</option>
+                        <option value="DevOps Engineer">DevOps Engineer</option>
+                        <option value="UI/UX Designer">UI/UX Designer</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" required placeholder="your.email@example.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number *</label>
+                    <input type="tel" id="phone" name="phone" required placeholder="+1 234 567 8900">
+                </div>
+
+                <div class="form-group">
+                    <label for="location">Location *</label>
+                    <input type="text" id="location" name="location" required placeholder="City, Country">
+                </div>
+                <div class="form-group">
+                    <label for="tagline">Hero Tagline <span class="hint">(Short professional bio)</span></label>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="text" id="tagline" name="tagline"
+                            placeholder="Building scalable solutions for the web.">
+                        <button type="button" class="ai-btn" onclick="enhanceWithAI('tagline', 'hero-tagline')">✨
+                            Enhance</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- About Me Section -->
+            <div class="card form-section">
+                <h2>About Me</h2>
+                <div class="form-group">
+                    <label for="about">Professional Summary *</label>
+                    <div style="position: relative;">
+                        <textarea id="about" name="about" rows="5" required
+                            placeholder="Write a short professional summary about yourself..."></textarea>
+                        <button type="button" class="ai-btn-floating" onclick="enhanceWithAI('about', 'about')">✨
+                            Enhance with AI</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skills Section -->
+            <div class="card form-section">
+                <h2>Skills</h2>
+                <div class="form-group">
+                    <label for="skills">Skills * <span class="hint">(comma separated)</span></label>
+                    <textarea id="skills" name="skills" rows="3" required
+                        placeholder="e.g., JavaScript, React, Node.js, Python, SQL"></textarea>
+                </div>
+            </div>
+
+            <!-- Education Section -->
+            <div class="card form-section">
+                <h2>Education</h2>
+                <div id="educationEntries"></div>
+                <button type="button" class="add-entry-btn" onclick="addEducationEntry()">+ Add Education</button>
+            </div>
+
+            <!-- Work Experience Section -->
+            <div class="card form-section">
+                <h2>Work Experience</h2>
+                <div id="experienceEntries"></div>
+                <button type="button" class="add-entry-btn" onclick="addExperienceEntry()">+ Add Experience</button>
+            </div>
+
+            <!-- Projects Section -->
+            <div class="card form-section">
+                <h2>Projects</h2>
+                <div id="projectEntries"></div>
+                <button type="button" class="add-entry-btn" onclick="addProjectEntry()">+ Add Project</button>
+            </div>
+
+            <!-- References Section -->
+            <div class="card form-section">
+                <h2>References (Optional)</h2>
+                <div id="referenceEntries"></div>
+                <button type="button" class="add-entry-btn" onclick="addReferenceEntry()">+ Add Reference</button>
+            </div>
+
+            <button type="submit" class="submit-btn">Save Profile</button>
+        </form>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - AI Resume Portfolio Builder</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="header-bar">
+            <h1>Dashboard</h1>
+            <div class="header-actions">
+                <button class="secondary-btn" onclick="editProfile()">Edit Profile</button>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+        </div>
+
+        <!-- Profile Summary Card -->
+        <div class="card profile-summary">
+            <h2>Profile Summary</h2>
+            <div class="profile-content">
+                <div class="profile-item">
+                    <span class="profile-label">Name:</span>
+                    <span class="profile-value" id="profileName">-</span>
+                </div>
+
+                <div class="profile-item">
+                    <span class="profile-label">Target Role:</span>
+                    <span class="profile-value" id="profileRole">-</span>
+                </div>
+
+                <div class="profile-item">
+                    <span class="profile-label">Skills:</span>
+                    <span class="profile-value" id="profileSkills">-</span>
+                </div>
+
+                <div class="profile-item">
+                    <span class="profile-label">Projects:</span>
+                    <span class="profile-value" id="profileProjects">-</span>
+                </div>
+
+                <div class="profile-item">
+                    <span class="profile-label">Experience:</span>
+                    <span class="profile-value" id="profileExperience">-</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons Card -->
+        <div class="card actions-section">
+            <h2>Generate Your Documents</h2>
+            <p class="section-description">Create professional resume and portfolio based on your profile</p>
+
+            <h3>Create Your Documents</h3>
+            <div class="action-buttons">
+                <button class="action-btn resume-btn" onclick="window.location.href='resume-viewer.html'">
+                    <div class="btn-icon">📄</div>
+                    <div class="btn-content">
+                        <div class="btn-title">Resume Studio</div>
+                        <div class="btn-subtitle">Choose from 3 professional templates</div>
+                    </div>
+                </button>
+
+
+            </div>
+
+            <div style="margin-top: 30px; border-top: 1px solid #eee; padding-top: 20px;">
+                <button class="action-btn portfolio-btn" onclick="window.location.href='portfolio-viewer.html'"
+                    style="width: 100%;">
+                    <div class="btn-icon">🌐</div>
+                    <div class="btn-content">
+                        <div class="btn-title">Portfolio Studio</div>
+                        <div class="btn-subtitle">Create & Download Website</div>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

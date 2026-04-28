@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Resume - AI Resume Portfolio Builder</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="resume-professional.css">
+</head>
+<body>
+    <div class="resume-professional-page">
+        <!-- Navigation Bar -->
+        <div class="portfolio-nav no-print">
+            <div class="nav-content">
+                <h3 class="nav-logo">Professional Resume</h3>
+                <div class="nav-actions">
+                    <button class="secondary-btn" onclick="window.location.href='dashboard.html'">Back to Dashboard</button>
+                    <button class="secondary-btn" onclick="window.print()">Print / Download PDF</button>
+                    <button class="logout-btn" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Resume Content -->
+        <div class="resume-professional-container">
+            <!-- Left Sidebar -->
+            <aside class="resume-sidebar">
+                <!-- Profile Photo -->
+                <div class="resume-photo-section" id="resumePhotoSection" style="display: none;">
+                    <div class="resume-photo-wrapper">
+                        <img id="resumePhoto" src="" alt="Profile Photo" class="resume-photo">
+                    </div>
+                </div>
+                
+                <!-- Education -->
+                <section class="sidebar-section" id="resumeEducationSection" style="display: none;">
+                    <h2 class="sidebar-title">EDUCATION</h2>
+                    <div id="resumeEducation"></div>
+                </section>
+                
+                <!-- Skills -->
+                <section class="sidebar-section" id="resumeSkillsSection" style="display: none;">
+                    <h2 class="sidebar-title">SKILL</h2>
+                    <ul class="skills-list" id="resumeSkills"></ul>
+                </section>
+                
+                <!-- References -->
+                <section class="sidebar-section" id="resumeReferencesSection" style="display: none;">
+                    <h2 class="sidebar-title">REFERENCE</h2>
+                    <div id="resumeReferences"></div>
+                </section>
+            </aside>
+            
+            <!-- Main Content -->
+            <main class="resume-main-content">
+                <!-- Header -->
+                <header class="resume-header">
+                    <h1 class="resume-name" id="resumeName">YOUR NAME</h1>
+                    <p class="resume-role" id="resumeRole">Your Role</p>
+                </header>
+                
+                <!-- Contact Info -->
+                <section class="contact-info" id="resumeContactSection" style="display: none;">
+                    <div class="contact-item" id="resumePhoneContact" style="display: none;">
+                        <span class="contact-icon">📞</span>
+                        <span id="resumePhone"></span>
+                    </div>
+                    <div class="contact-item" id="resumeLocationContact" style="display: none;">
+                        <span class="contact-icon">📍</span>
+                        <span id="resumeLocation"></span>
+                    </div>
+                    <div class="contact-item" id="resumeEmailContact" style="display: none;">
+                        <span class="contact-icon">✉</span>
+                        <span id="resumeEmail"></span>
+                    </div>
+                </section>
+                
+                <!-- About Me -->
+                <section class="content-section" id="resumeAboutSection" style="display: none;">
+                    <h2 class="content-title">ABOUT ME</h2>
+                    <div class="content-text" id="resumeAbout"></div>
+                </section>
+                
+                <!-- Work Experience -->
+                <section class="content-section" id="resumeExperienceSection" style="display: none;">
+                    <h2 class="content-title">WORK EXPERIENCE</h2>
+                    <div id="resumeExperience"></div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="resume-professional.js"></script>
+</body>
+</html>

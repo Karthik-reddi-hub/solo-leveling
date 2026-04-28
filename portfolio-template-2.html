@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark Portfolio</title>
+    <link rel="stylesheet" href="portfolio-template-2.css">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+
+<body class="p2-body">
+
+    <div class="p2-container">
+        <nav class="p2-nav">
+            <div class="p2-logo" id="p2NavName">Name</div>
+            <div class="p2-menu">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#projects">Work</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </nav>
+
+        <section class="p2-hero" id="home">
+            <div class="p2-hero-content">
+                <h1 class="p2-big-text">MY</h1>
+                <h2 class="p2-sub-text">PORTFOLIO</h2>
+
+                <h3 style="margin-top:20px; font-weight:400; font-size: 1.5rem;" id="p2Name">Adeline Palmerston</h3>
+                <p class="p2-desc" id="p2Desc">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.
+                </p>
+                <button class="p2-btn"
+                    onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">Explore
+                    Now</button>
+            </div>
+
+            <div class="p2-hero-img-box">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                    alt="Model" class="p2-hero-img" id="p2Image">
+            </div>
+        </section>
+
+        <section class="p2-section" id="projects">
+            <h2 class="p2-section-title">My Projects</h2>
+            <div class="p2-project-list" id="p2Projects">
+                <!-- JS fills -->
+                <div class="p2-project-card">
+                    <div class="p2-proj-title">Project One</div>
+                    <div class="p2-proj-desc">Design brand identity...</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="p2-section" id="about">
+            <h2 class="p2-section-title">About Me</h2>
+            <div style="font-size: 1.1rem; line-height: 1.8; color:#ccc; max-width:800px;" id="p2About">
+                About content...
+            </div>
+        </section>
+
+        <section class="p2-section" id="contact">
+            <h2 class="p2-section-title">Contact</h2>
+            <div style="font-size: 1rem; color:#ccc;">
+                <p>Email: <span id="p2Email">-</span></p>
+                <p>Phone: <span id="p2Phone">-</span></p>
+            </div>
+        </section>
+
+        <footer style="padding: 40px 0; border-top: 1px solid #222; text-align: center; color: #555;">
+            &copy; 2026 Portfolio
+        </footer>
+    </div>
+
+    <script>
+        function loadData() {
+            const loggedInUser = localStorage.getItem('loggedInUser');
+            if (!loggedInUser) return;
+
+            const profiles = JSON.parse(localStorage.getItem('profiles')) || {};
+            const profile = profiles[loggedInUser];
+            if (!profile) return;
+
+            const name = profile.fullName || 'Using Portfolio Template';
+            document.getElementById('p2NavName').textContent = name;
+            document.getElementById('p2Name').textContent = name;
+
+            if (profile.about) {
+                document.getElementById('p2Desc').textContent = profile.about.substring(0, 100) + '...';
+                document.getElementById('p2About').textContent = profile.about;
+            }
+
+            if (profile.email) document.getElementById('p2Email').textContent = profile.email;
+            if (profile.phone) document.getElementById('p2Phone').textContent = profile.phone;
+            if (profile.photo) document.getElementById('p2Image').src = profile.photo;
+
+            if (profile.projects && profile.projects.length > 0) {
+                const container = document.getElementById('p2Projects');
+                container.innerHTML = '';
+                profile.projects.forEach(proj => {
+                    const item = document.createElement('div');
+                    item.className = 'p2-project-card';
+                    item.innerHTML = `
+                       <div class="p2-proj-title">${proj.name}</div>
+                       <div class="p2-proj-desc">${proj.description}</div>
+                       <div style="margin-top:15px; font-size:0.8rem; color:#666;">${proj.technologies}</div>
+                   `;
+                    container.appendChild(item);
+                });
+            }
+        }
+        window.onload = loadData;
+    </script>
+</body>
+
+</html>

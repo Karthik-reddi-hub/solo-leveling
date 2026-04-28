@@ -1,0 +1,396 @@
+/* Professional Resume Template Styles */
+
+.resume-professional-page {
+    background: #f5f5f5;
+    min-height: 100vh;
+}
+
+.resume-professional-container {
+    display: grid;
+    grid-template-columns: 365px 1fr;
+    max-width: 1200px;
+    margin: 20px auto;
+    background: white;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
+    min-height: 1400px;
+}
+
+/* Left Sidebar Styles */
+.resume-sidebar {
+    background: linear-gradient(180deg, #4a7c9e 0%, #3d6680 100%);
+    padding: 60px 40px;
+    color: white;
+}
+
+.resume-photo-section {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.resume-photo-wrapper {
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 8px solid #2d3e50;
+    margin: 0 auto;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.resume-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.sidebar-section {
+    margin-bottom: 50px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.sidebar-section:last-child {
+    border-bottom: none;
+}
+
+.sidebar-title {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+    color: white;
+    text-transform: uppercase;
+}
+
+/* Education Styles */
+.education-entry {
+    margin-bottom: 25px;
+}
+
+.education-entry:last-child {
+    margin-bottom: 0;
+}
+
+.edu-institution-resume {
+    font-weight: 700;
+    font-size: 16px;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    color: white;
+}
+
+.edu-degree-resume {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 5px;
+    font-style: italic;
+}
+
+.edu-years-resume {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+/* Skills Styles */
+.skills-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.skills-list li {
+    padding: 8px 0;
+    padding-left: 20px;
+    position: relative;
+    font-size: 15px;
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.6;
+}
+
+.skills-list li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: white;
+    font-size: 20px;
+}
+
+/* Reference Styles */
+.reference-entry {
+    margin-bottom: 25px;
+}
+
+.reference-entry:last-child {
+    margin-bottom: 0;
+}
+
+.ref-name-resume {
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 3px;
+    color: white;
+}
+
+.ref-org-resume {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 5px;
+    font-style: italic;
+}
+
+.ref-contact-resume {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.75);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.ref-contact-resume span {
+    display: block;
+}
+
+/* Main Content Styles */
+.resume-main-content {
+    padding: 60px 50px;
+    background: #f9f9f9;
+}
+
+.resume-header {
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #ddd;
+}
+
+.resume-name {
+    font-size: 48px;
+    font-weight: 700;
+    color: #2d3e50;
+    margin-bottom: 5px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.resume-role {
+    font-size: 22px;
+    color: #666;
+    font-style: italic;
+    font-weight: 300;
+}
+
+/* Contact Info Styles */
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 30px;
+    padding: 20px 0;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: #444;
+}
+
+.contact-icon {
+    font-size: 16px;
+    width: 20px;
+}
+
+/* Content Section Styles */
+.content-section {
+    margin-bottom: 35px;
+}
+
+.content-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #2d3e50;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #ddd;
+}
+
+.content-text {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #444;
+    text-align: justify;
+}
+
+/* Work Experience Styles */
+.experience-entry {
+    margin-bottom: 30px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.experience-entry:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.exp-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 8px;
+}
+
+.exp-company-resume {
+    font-weight: 700;
+    font-size: 16px;
+    color: #2d3e50;
+    text-transform: uppercase;
+}
+
+.exp-duration-resume {
+    font-size: 14px;
+    color: #666;
+    font-style: italic;
+    white-space: nowrap;
+}
+
+.exp-role-resume {
+    font-size: 15px;
+    color: #666;
+    font-style: italic;
+    margin-bottom: 10px;
+}
+
+.exp-description-resume {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #444;
+    margin-bottom: 10px;
+    text-align: justify;
+}
+
+.exp-responsibilities-resume {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #444;
+}
+
+.exp-responsibilities-resume ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.exp-responsibilities-resume li {
+    margin-bottom: 5px;
+}
+
+/* Print Styles */
+@media print {
+    .resume-professional-page {
+        background: white;
+    }
+    
+    .resume-professional-container {
+        margin: 0;
+        box-shadow: none;
+        max-width: 100%;
+    }
+    
+    .no-print {
+        display: none !important;
+    }
+    
+    .resume-sidebar {
+        break-inside: avoid;
+    }
+    
+    .resume-main-content {
+        break-inside: avoid;
+    }
+    
+    .experience-entry {
+        break-inside: avoid;
+    }
+    
+    .education-entry {
+        break-inside: avoid;
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .resume-professional-container {
+        grid-template-columns: 320px 1fr;
+    }
+    
+    .resume-sidebar {
+        padding: 50px 35px;
+    }
+    
+    .resume-photo-wrapper {
+        width: 240px;
+        height: 240px;
+    }
+    
+    .resume-main-content {
+        padding: 50px 40px;
+    }
+}
+
+@media (max-width: 768px) {
+    .resume-professional-container {
+        grid-template-columns: 1fr;
+        margin: 10px;
+    }
+    
+    .resume-sidebar {
+        padding: 40px 30px;
+    }
+    
+    .resume-photo-wrapper {
+        width: 200px;
+        height: 200px;
+    }
+    
+    .resume-main-content {
+        padding: 40px 30px;
+    }
+    
+    .resume-name {
+        font-size: 36px;
+    }
+    
+    .resume-role {
+        font-size: 18px;
+    }
+    
+    .exp-header-row {
+        flex-direction: column;
+        gap: 5px;
+    }
+}
+
+@media (max-width: 480px) {
+    .resume-sidebar {
+        padding: 30px 20px;
+    }
+    
+    .resume-main-content {
+        padding: 30px 20px;
+    }
+    
+    .resume-photo-wrapper {
+        width: 150px;
+        height: 150px;
+    }
+    
+    .resume-name {
+        font-size: 28px;
+    }
+    
+    .resume-role {
+        font-size: 16px;
+    }
+}
